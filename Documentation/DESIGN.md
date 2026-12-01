@@ -234,6 +234,45 @@ projection where the platform provides them.
 
 Adapters that convert bits-only addresses may reject non-zero `sin6_scope_id` until a scoped type exists—that is intentional.
 
+### Relationship to CIPS
+
+`swift-cidr` models the IP value forms of Contextual IP Prefix Semantics (CIPS)
+with family-bound Swift types and implements CIDR operations on those values.
+Domain packages supply the operational context that gives those values a role.
+The terms `IPValueForm` and `OperationalContext` below come from revision 00 of the
+[CIPS Internet-Draft (work in progress)](https://datatracker.ietf.org/doc/draft-munro-cips/).
+
+| CIPS `IPValueForm` ([§4.2](https://www.ietf.org/archive/id/draft-munro-cips-00.html#section-4.2)) | Swift representation | What the value preserves |
+| --- | --- | --- |
+| Address | `IPAddress<Family>` | All address bits. Bare input receives the host length, `/32` for IPv4 or `/128` for IPv6. |
+| Address with prefix context | `IPAddress<Family>` | All address bits and the supplied prefix length. Both participate in equality and hashing. |
+| Canonical prefix | `IPNetwork<Family>` | The prefix length and significant bits. Construction clears bits beyond the prefix length. |
+| Prefix selector | `NetworkPrefixRange<Family>` | A base network and bounds on candidate prefix lengths. These encode the RPSL-style `^+`, `^-`, `^n`, and `^n-m` selections. |
+
+For example, parsing `192.0.2.77/24` as an `IPv4Address` preserves both
+`192.0.2.77` and its `/24` context. Its `.network` projection yields
+`192.0.2.0/24` and discards the bits that identify the individual address.
+Parsing the same text directly as an `IPv4Network` canonicalizes a prefix.
+Both network parsing policies clear host bits. The `.strict` policy governs IPv4 octet spelling.
+
+**Mathematical relations.** On a network, `contains(address:)` checks that the
+address and its prefix context fit inside the network. `contains(subnet:)` checks
+containment of an entire prefix. On a selector, `contains(_:)` also checks the
+candidate prefix length against the selector's bounds. For address-set math,
+`IPAddressRange` represents one inclusive interval and `IPAddressCoverage`
+represents an exact union of intervals. Their `summarizedNetworks()` results
+preserve exactly the covered addresses. See [CIPS §5](https://www.ietf.org/archive/id/draft-munro-cips-00.html#section-5).
+
+**Operational context and role composition.** A domain model supplies the parts of
+`OperationalContext` its operation needs. For example, `swift-rpsl` pairs a route
+prefix with an origin AS and a registry source. An IPAM package such as `swift-ipam`
+can qualify the same prefix with a tenant and an allocation lifetime. A lab tool
+such as `rolab` can link that allocation to an interface assignment and record
+who authorized the assignment. See
+[context qualification (§4.3)](https://www.ietf.org/archive/id/draft-munro-cips-00.html#section-4.3),
+[role composition (§4.4)](https://www.ietf.org/archive/id/draft-munro-cips-00.html#section-4.4), and
+[the context taxonomy (§6)](https://www.ietf.org/archive/id/draft-munro-cips-00.html#section-6).
+
 ---
 
 ## 8. Modules
