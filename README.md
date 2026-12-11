@@ -586,9 +586,9 @@ research, and SwiftNIO adapters are documented below.
 
 ### Benchmark Details
 
-Benchmark tooling lives in the separate `Benchmarks/` package rather than the
-root library package, so contributors may not see it when opening only the root
-`Package.swift` in Xcode.
+The separate `Benchmarks/` package requires Swift 6.3 or later. The root library
+requires Swift 6.2 or later. In Xcode, open `Benchmarks/Package.swift` to see
+the benchmark targets.
 
 From the repository root:
 

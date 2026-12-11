@@ -729,8 +729,7 @@ private func benchmarkConcreteIPv6RawCIDR(
     }
 }
 
-@MainActor
-let benchmarks = {
+let benchmarks: @Sendable () -> Void = {
     func cpuConfiguration() -> Benchmark.Configuration {
         // Use fixed-loop user CPU measurements for batch performance analysis.
         .init(

@@ -1,4 +1,4 @@
-// swift-tools-version: 6.2
+// swift-tools-version: 6.3
 
 //===----------------------------------------------------------------------===//
 //
@@ -28,8 +28,8 @@ let package = Package(
     ],
     dependencies: [
         .package(name: "swift-cidr", path: ".."),
-        .package(url: "https://github.com/apple/swift-nio.git", from: "2.100.0"),
-        .package(url: "https://github.com/ordo-one/benchmark.git", from: "1.35.0"),
+        .package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
+        .package(url: "https://github.com/ordo-one/benchmark.git", from: "1.43.2"),
     ],
     targets: [
         .executableTarget(
