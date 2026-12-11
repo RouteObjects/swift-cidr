@@ -13,7 +13,7 @@ import PackageDescription
 
 let package = Package(
     name: "ContainmentClient",
-    platforms: [.macOS(.v15)],
+    platforms: [.macOS(.v26)],
     dependencies: [.package(path: "../..")],
     targets: [
         .executableTarget(

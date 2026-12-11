@@ -247,13 +247,13 @@ Argument Parser. No modules are underscored re-exports.
 - Swift 6.2 or later Command Line Tools for command-line and editor-based
   workflows
 - Minimum Apple deployment targets:
-  - macOS 15
+  - macOS 26
   - iOS 18
 
-The Apple platform minimums come from this toolchain's built-in `UInt128`
-availability. The `InlineArray` and `Span` octet adapters require macOS 26, iOS 26,
-tvOS 26, watchOS 26, or visionOS 26; existing APIs retain the package's lower
-deployment targets. Linux validation is handled in CI, including the Swift 6.2
+Projects that deploy to macOS 15 can use swift-cidr 0.11.1.
+The iOS 18 minimum supports the built-in `UInt128` used for IPv6.
+The `InlineArray` and `Span` octet adapters require macOS 26, iOS 26,
+tvOS 26, watchOS 26, or visionOS 26. Linux CI covers the Swift 6.2
 minimum toolchain.
 
 On macOS with standalone Command Line Tools, use the repository test wrapper:
