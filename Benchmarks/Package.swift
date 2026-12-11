@@ -21,7 +21,7 @@ let package = Package(
         // Benchmark executables are a macOS/Linux command-line workflow. iOS is declared so
         // SwiftPM/Xcode resolve this nested package with the same Apple platform floor as CIDR.
         .iOS(.v18),
-        .macOS(.v15),
+        .macOS(.v26),
     ],
     products: [
         .executable(name: "CIDRProfileTarget", targets: ["CIDRProfileTarget"]),

@@ -17,8 +17,8 @@ import PackageDescription
 let package = Package(
     name: "swift-cidr",
     platforms: [
-        .iOS(.v18),  // built-in UInt128 is only available from iOS 18 / macOS 15 in this toolchain.
-        .macOS(.v15),
+        .iOS(.v18),  // IPv6 uses the built-in UInt128 available from iOS 18.
+        .macOS(.v26),
     ],
     products: [
         .library(name: "CIDR", targets: ["CIDR"]),
