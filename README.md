@@ -28,6 +28,9 @@ mixed-family types. You do not need the full surface on day one—see
 
 The core models are currency types: public value types intended to be
 stored, passed, and composed throughout network infrastructure software.
+For how these types represent IP value forms and where domain packages add
+operational context, see [Relationship to CIPS](Documentation/DESIGN.md#relationship-to-cips)
+and the [Contextual IP Prefix Semantics Internet-Draft](https://datatracker.ietf.org/doc/draft-munro-cips/).
 
 **Swift for Network Infrastructure.** `swift-cidr` is a foundation for Swift
 applications that model, validate, configure, and operate on IP networks. Built

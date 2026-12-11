@@ -25,7 +25,8 @@
 /// `storage` is the raw address-family storage for the value. It is not allocation state, not an
 /// RIR delegation block, and not necessarily a network-aligned prefix.
 ///
-/// The name follows "CIDR form" terminology in the CIPS Internet-Draft (draft-munro-cips).
+/// For the distinction between an address with prefix context and a canonical prefix, see the
+/// [Contextual IP Prefix Semantics (CIPS) Internet-Draft](https://datatracker.ietf.org/doc/draft-munro-cips/).
 // Renamed from `CIDR`. A protocol sharing the module's name shadows it, so clients could
 // not write `CIDR.IPv4Address` to disambiguate from Network.framework. Do not add a `CIDR` typealias:
 // it would reintroduce the shadowing.
