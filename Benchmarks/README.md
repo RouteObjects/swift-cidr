@@ -25,9 +25,9 @@ with a headline summary, detailed tables, and an engineering appendix.
 
 ## Platform Notes
 
-Benchmarks are intended for macOS and Linux command-line workflows. The nested
-benchmark package still declares the same Apple platform minimums as the root
-package so SwiftPM and Xcode resolve dependencies consistently. The iOS
+Building and running benchmarks requires Swift 6.3 or later on macOS or Linux.
+The nested package declares the same Apple platform minimums as the root package
+so SwiftPM and Xcode resolve dependencies consistently. The iOS
 declaration is not a supported execution path for benchmark binaries.
 
 ## Standard Commands
@@ -142,10 +142,10 @@ The same sources compile against the pre-optimization library: the default
 ```bash
 CIDR_BENCHMARK_TARGET=CIDRSummarizationBenchmarkTarget ./scripts/benchmarks.sh build \
   -Xswiftc -DSUMMARIZATION_APPEND_APIS
-CIDR_BENCHMARK_TARGET=CIDRSummarizationBenchmarkTarget ./scripts/benchmarks.sh list \
-  --Xswiftc -DSUMMARIZATION_APPEND_APIS
-CIDR_BENCHMARK_TARGET=CIDRSummarizationBenchmarkTarget ./scripts/benchmarks.sh run \
-  --Xswiftc -DSUMMARIZATION_APPEND_APIS --filter '.*\.appendReused' --no-progress
+swift package --package-path Benchmarks -Xswiftc -DSUMMARIZATION_APPEND_APIS \
+  benchmark list --target CIDRSummarizationBenchmarkTarget
+swift package --package-path Benchmarks -Xswiftc -DSUMMARIZATION_APPEND_APIS \
+  benchmark --target CIDRSummarizationBenchmarkTarget --filter '.*\.appendReused' --no-progress
 ```
 
 Each case uses three warmup batches, at most 300 ms and 1,000 measured batches.
@@ -157,9 +157,9 @@ per-input-range mean. `histogramSamples` exports quantized histogram
 observations, not chronological exact samples. Keep original unscaled exports,
 compiler versions, revisions, commands, and repeat ordering when comparing.
 
-For a separate fixture check, build/list with
-`--Xswiftc -DSUMMARIZATION_VALIDATE_FIXTURES` (or `-Xswiftc` with `build`). This
-verifies every expected output count using the returning APIs. Rebuild without
+For a separate fixture check, add `-Xswiftc -DSUMMARIZATION_VALIDATE_FIXTURES`
+before `benchmark` in the list command. Listing the cases runs registration
+and verifies every expected output count using the returning APIs. Rebuild without
 that flag before timing so validation does not precondition allocator state.
 
 Single-range cases are singleton, aligned, maximally fragmented (`1...max-1`),

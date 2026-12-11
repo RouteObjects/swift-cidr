@@ -15,8 +15,7 @@ import CIDR
 import CIDRNIO
 import NIOCore
 
-@MainActor
-let benchmarks = {
+let benchmarks: @Sendable () -> Void = {
     let metrics: [BenchmarkMetric] = [
         .throughput,
         .wallClock,

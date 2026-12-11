@@ -31,7 +31,7 @@ let package = Package(
             url: "https://github.com/apple/swift-argument-parser.git",
             "1.7.0"..<"2.0.0"
         ),
-        .package(url: "https://github.com/apple/swift-nio.git", from: "2.100.0"),
+        .package(url: "https://github.com/apple/swift-nio.git", from: "2.106.0"),
     ],
     targets: [
         .target(name: "CIDR"),
