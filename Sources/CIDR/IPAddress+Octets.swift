@@ -153,26 +153,18 @@ extension IPAddress where Family == AF.V6 {
     /// It does not include ``prefixLength`` or IPv6 scope information.
     @inlinable
     public var octets: InlineArray<16, UInt8> {
-        let high = UInt64(truncatingIfNeeded: address >> 64)
-        let low = UInt64(truncatingIfNeeded: address)
+        // CHANGE: Reverse once so low-to-high extraction yields network order on every host.
+        // Fixed indices let the optimizer fold the extraction into the byte swap.
+        let reversed = address.byteSwapped
+        func octet(_ index: Int) -> UInt8 {
+            UInt8(truncatingIfNeeded: reversed >> (index * 8))
+        }
 
         return [
-            UInt8(truncatingIfNeeded: high >> 56),
-            UInt8(truncatingIfNeeded: high >> 48),
-            UInt8(truncatingIfNeeded: high >> 40),
-            UInt8(truncatingIfNeeded: high >> 32),
-            UInt8(truncatingIfNeeded: high >> 24),
-            UInt8(truncatingIfNeeded: high >> 16),
-            UInt8(truncatingIfNeeded: high >> 8),
-            UInt8(truncatingIfNeeded: high),
-            UInt8(truncatingIfNeeded: low >> 56),
-            UInt8(truncatingIfNeeded: low >> 48),
-            UInt8(truncatingIfNeeded: low >> 40),
-            UInt8(truncatingIfNeeded: low >> 32),
-            UInt8(truncatingIfNeeded: low >> 24),
-            UInt8(truncatingIfNeeded: low >> 16),
-            UInt8(truncatingIfNeeded: low >> 8),
-            UInt8(truncatingIfNeeded: low),
+            octet(0), octet(1), octet(2), octet(3),
+            octet(4), octet(5), octet(6), octet(7),
+            octet(8), octet(9), octet(10), octet(11),
+            octet(12), octet(13), octet(14), octet(15),
         ]
     }
 }
