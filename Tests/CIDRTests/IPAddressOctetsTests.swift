@@ -62,6 +62,21 @@ struct IPAddressOctetsTests {
         expectEqual(address.octets, octets)
     }
 
+    @Test("IPv6 projection places each address bit in its network-order octet")
+    @available(macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
+    func ipv6SingleBitProjection() throws {
+        let prefix = try #require(IPv6PrefixLength(65))
+        for bit in 0..<UInt128.bitWidth {
+            let address = IPv6Address(address: UInt128(1) << bit, prefixLength: prefix)
+            let octets = address.octets
+            // CHANGE: Check each bit independently of the octet initializer, including host bits.
+            for index in octets.indices {
+                let expected: UInt8 = index == 15 - bit / 8 ? 1 << (bit % 8) : 0
+                #expect(octets[index] == expected)
+            }
+        }
+    }
+
     @Test("IPv4 zero and maximum values preserve every octet")
     @available(macOS 26.0, iOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
     func ipv4ZeroAndMaximum() {
